@@ -1,0 +1,5 @@
+.venv/
+state/
+install.log
+__pycache__/
+*.zip
