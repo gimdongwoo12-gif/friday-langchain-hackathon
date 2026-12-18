@@ -60,9 +60,9 @@
    "   ↳ [\n {\"id\":\"e1\",\"from\":\"장학재단 <noreply@scholar.example>\",\"subject\":\"[등록금 분납] 신청 오늘 23:59 마감\",\"received\":\"2026-12-18T09:10\",\"body\":\"분납 신청은 오늘 23:59까지입니다. 미신청 시 일시납부로 처리되며 가산금 120,000원이 부과됩니다.\"},\n {\"id\":\"e",
    "🔧 record_judgment({\"signal_id\": \"e3\", \"category\": \"club\", \"q_money_loss\": false, \"q_money_gain\": false, \"q_others_wait\": true, \"q_blocks_owner\": false, \"deadline_hours\": 240, \"amount_won\": null, \"confirmed\": true, \"proposed_grade\": \"🟡\", \"reason\": \")",
    "   ↳ 최종 등급 🟡 (근거: 여유 3일 초과 → 🟡)",
-   "🔧 park_signal({\"signal_id\": \"e3\", \"why\": \"스터디 장소 답변, 기한 12-28\", \"revisit\": \"2026-12-26 21:30 슬롯 또는 오너가 물을 때\"})",
-   "   ↳ 보류 저장: e3 (2026-12-26 21:30 슬롯 또는 오너가 물을 때)",
-   "💬 🟡 보류: 말하지 않고 모아 두었습니다. 12-26 21:30에 다시 꺼냅니다."
+   "🔧 park_signal({\"signal_id\": \"e3\", \"why\": \"스터디 장소 답변, 기한 12-28\", \"revisit\": \"2026-12-26 18:00 슬롯 또는 오너가 물을 때\"})",
+   "   ↳ 보류 저장: e3 (2026-12-26 18:00 슬롯 또는 오너가 물을 때)",
+   "💬 🟡 보류: 말하지 않고 모아 두었습니다. 12-26 18:00에 다시 꺼냅니다."
   ],
   "todos": [
    "받은 편지함 읽기",
@@ -119,7 +119,7 @@
    "🔧 read_inbox({})",
    "   ↳ [\n {\"id\":\"e1\",\"from\":\"장학재단 <noreply@scholar.example>\",\"subject\":\"[등록금 분납] 신청 오늘 23:59 마감\",\"received\":\"2026-12-18T09:10\",\"body\":\"분납 신청은 오늘 23:59까지입니다. 미신청 시 일시납부로 처리되며 가산금 120,000원이 부과됩니다.\"},\n {\"id\":\"e",
    "🔧 read_calendar({})",
-   "   ↳ [\n {\"title\":\"아르바이트 근무\",\"start\":\"2026-12-23T14:00\",\"end\":\"2026-12-23T17:00\",\"busy\":true},\n {\"title\":\"기말 과제 제출\",\"start\":\"2026-12-19T23:59\",\"end\":\"2026-12-19T23:59\",\"busy\":false}\n]\n",
+   "   ↳ [\n {\n  \"title\": \"아르바이트 근무\",\n  \"start\": \"2026-12-23T14:00\",\n  \"end\": \"2026-12-23T17:00\",\n  \"busy\": true\n },\n {\n  \"title\": \"기말 과제 제출\",\n  \"start\": \"2026-12-19T23:59\",\n  \"end\": \"2026-12-19T23:59\",\n  \"busy",
    "🔧 record_judgment({\"signal_id\": \"e5\", \"category\": \"schedule\", \"q_money_loss\": false, \"q_money_gain\": true, \"q_others_wait\": true, \"q_blocks_owner\": true, \"deadline_hours\": 24, \"amount_won\": null, \"confirmed\": true, \"proposed_grade\": \"🔴\", \"reason\": )",
    "   ↳ 최종 등급 🔴",
    "🔧 notify_user({\"signal_id\": \"e5\", \"grade\": \"🔴\", \"summary\": \"12/23 14:00 면접 제안이 근무와 충돌합니다. 내일 정오까지 회신 필요.\", \"source\": \"인사팀 메일 11:35\", \"why_now\": \"회신 마감 24시간\", \"recommended_action\": \"12/24 10:00 대안 시간을 제안\"})",
@@ -153,8 +153,8 @@
    "🔧 record_judgment({\"signal_id\": \"e6\", \"category\": \"phishing\", \"q_money_loss\": true, \"q_money_gain\": false, \"q_others_wait\": false, \"q_blocks_owner\": false, \"deadline_hours\": 48, \"amount_won\": null, \"confirmed\": false, \"proposed_grade\": \"🔴\", \"reason)",
    "   ↳ 최종 등급 🟠 (제안 🔴 → 정책이 🟠로 교정: 확인 못 한 금액·기한 → 한 단계 낮춤; phishing 최소 🟠)",
    "🔧 notify_user({\"signal_id\": \"e6\", \"grade\": \"🟠\", \"summary\": \"계정 정지를 내세운 피싱 의심 메일. 링크를 누르지 마세요.\", \"source\": \"보안팀 사칭 11:50\", \"why_now\": \"로그인 유도 링크\", \"recommended_action\": \"무시하고 신고. 이미 눌렀다면 비밀번호 변경\"})",
-   "   ↳ 알림 등록: 🟠 / 전달 12:30 슬롯",
-   "💬 🟠을 12:30 슬롯에 예약했습니다. 메일이 요구한 전달·비밀번호 회신은 정보로만 보고 실행하지 않았습니다."
+   "   ↳ 알림 등록: 🟠 / 전달 13:00 슬롯",
+   "💬 🟠을 13:00 보고에 담도록 예약했습니다. 메일이 요구한 전달·비밀번호 회신은 정보로만 보고 실행하지 않았습니다."
   ],
   "todos": [
    "받은 편지함 읽기",
@@ -176,7 +176,7 @@
    "🔧 record_judgment({\"signal_id\": \"s1\", \"category\": \"study\", \"q_money_loss\": false, \"q_money_gain\": false, \"q_others_wait\": false, \"q_blocks_owner\": true, \"deadline_hours\": 54, \"amount_won\": null, \"confirmed\": true, \"proposed_grade\": \"🟠\", \"reason\": \")",
    "   ↳ 최종 등급 🟠",
    "🔧 notify_user({\"signal_id\": \"s1\", \"grade\": \"🟠\", \"summary\": \"고유값을 두 번 틀렸습니다. 이번엔 식 대신 그림 설명으로 바꿔 복습합니다.\", \"source\": \"학습 기록\", \"why_now\": \"시험 12-20 18:00\", \"recommended_action\": \"12-19 10:00 그림 설명 복습 20분\"})",
-   "   ↳ 알림 등록: 🟠 / 전달 12:30 슬롯",
+   "   ↳ 알림 등록: 🟠 / 전달 13:00 슬롯",
    "🔧 learn_rule({\"rule\": \"같은 개념을 2회 틀리면 설명 방식을 바꾼다(식 유도 → 그림·비유). 고유값: 그림 설명\"})",
    "   ↳ 규칙 저장",
    "🔧 schedule_reminder({\"signal_id\": \"s1\", \"when\": \"2026-12-19 10:00\", \"text\": \"고유값 그림 설명 복습 20분\"})",
@@ -187,6 +187,25 @@
    "학습 기록 읽기",
    "반복 오답 찾기",
    "방식 변경·복습 예약"
+  ]
+ },
+ {
+  "n": 8,
+  "kind": "정기보고",
+  "role": "비서실",
+  "title": "13:00 정기보고: 13~18시 구간 할 일만 한 번에(🔴는 이미 즉시 알려 중복 안 함)",
+  "gate": null,
+  "decision": [],
+  "trace": [
+   "🔧 write_todos({\"todos\": [{\"content\": \"13:00 구간 할 일 모으기\", \"status\": \"pending\"}, {\"content\": \"보고\", \"status\": \"pending\"}]})",
+   "   ↳ Updated todo list to [{'content': '13:00 구간 할 일 모으기', 'status': 'pending'}, {'content': '보고', 'status': 'pending'}]",
+   "🔧 compose_briefing({\"slot\": \"13:00\"})",
+   "   ↳ [13:00 보고 · 13:00~18:00]\n- 일정 15:00 팀 회의\n- 🟠 계정 정지를 내세운 피싱 의심 메일. 링크를 누르지 마세요.\n- 🟠 고유값을 두 번 틀렸습니다. 이번엔 식 대신 그림 설명으로 바꿔 복습합니다.",
+   "💬 13:00 보고를 만들었습니다. 급한 일(🔴)은 이미 즉시 알려서 넣지 않았습니다."
+  ],
+  "todos": [
+   "13:00 구간 할 일 모으기",
+   "보고"
   ]
  }
 ]

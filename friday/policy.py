@@ -4,7 +4,8 @@ from datetime import datetime, time
 LV = ["⚪", "🟡", "🟠", "🔴"]
 FLOOR = {"scholarship": "🟠", "aid": "🟠", "housing": "🟠", "payment_fail": "🟠",
          "phishing": "🟠", "nextcircle": "🟠"}
-SLOTS = [time(12, 30), time(18, 30), time(21, 30)]
+SLOTS = [time(7, 30), time(13, 0), time(18, 0)]   # 아침·점심·저녁 3회 보고
+WINDOWS = {"07:30": ("기상~13:00", time(0, 0), time(13, 0)), "13:00": ("13:00~18:00", time(13, 0), time(18, 0)), "18:00": ("18:00~취침", time(18, 0), time(23, 59))}
 
 
 def grade(any_q: bool, deadline_h, amount_won, confirmed: bool, category: str):
@@ -39,4 +40,4 @@ def next_slot(now: datetime) -> str:
     for s in SLOTS:
         if now.time() <= s:
             return s.strftime("%H:%M")
-    return "다음 날 12:30"
+    return "다음 날 07:30"

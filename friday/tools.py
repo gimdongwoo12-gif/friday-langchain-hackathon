@@ -53,7 +53,7 @@ def record_judgment(signal_id: str, category: str, q_money_loss: bool, q_money_g
 
 @tool
 def notify_user(signal_id: str, grade: str, summary: str, source: str, why_now: str, recommended_action: str) -> str:
-    """오너에게 먼저 말을 건다. ⚪·🟡는 말하지 않고, 🟠는 12:30·18:30·21:30 슬롯에, 🔴는 즉시. 근무·수업·새벽엔 🔴만."""
+    """오너에게 먼저 말을 건다. ⚪·🟡는 말하지 않고, 🟠는 07:30·13:00·18:00 보고 슬롯에, 🔴는 즉시. 근무·수업·새벽엔 🔴만."""
     busy = any(e["busy"] and datetime.fromisoformat(e["start"]) <= now() <= datetime.fromisoformat(e["end"])
                for e in json.loads((DATA / "calendar.json").read_text(encoding="utf-8")))
     if grade in ("⚪", "🟡"):
@@ -113,3 +113,36 @@ def read_study_log() -> str:
 
 
 TOOLS.append(read_study_log)
+
+
+@tool
+def compose_briefing(slot: str) -> str:
+    """정해진 보고 시각(07:30 / 13:00 / 18:00)의 구간 할 일을 모은다: 일정·재알림·대기 중인 🟠·보류. 급한 일(🔴)은 이미 즉시 알렸으므로 중복하지 않는다."""
+    label, a, b = policy.WINDOWS[slot]
+    day = now().date().isoformat()
+    items = []
+    for e in json.loads((DATA / "calendar.json").read_text(encoding="utf-8")):
+        d = datetime.fromisoformat(e["start"])
+        if d.date().isoformat() == day and a <= d.time() < b:
+            items.append(f"일정 {d:%H:%M} {e['title']}")
+    rem = STATE / "reminders.md"
+    if rem.exists():
+        for ln in rem.read_text(encoding="utf-8").splitlines():
+            t = ln.strip("- ").split(" | ")
+            if t[0].startswith(day) and a <= datetime.fromisoformat(t[0].replace(" ", "T")).time() < b:
+                items.append(f"재알림 {t[0][11:]} {t[2]}")
+    ob = STATE / "outbox.md"
+    if ob.exists():
+        for ln in ob.read_text(encoding="utf-8").splitlines():
+            if ln.startswith("[🟠]") and slot in ln.replace("13:00", "13:00"):
+                items.append("🟠 " + ln.split(") ", 1)[1])
+    pk = STATE / "parked.md"
+    if pk.exists() and slot == "18:00":
+        items += ["🟡 보류 " + ln[2:] for ln in pk.read_text(encoding="utf-8").splitlines()]
+    body = "\n".join(f"- {i}" for i in items) or "- 새로 말할 일 없음"
+    out = f"[{slot} 보고 · {label}]\n{body}"
+    _append("briefings.md", out)
+    return out
+
+
+TOOLS.append(compose_briefing)

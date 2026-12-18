@@ -1,4 +1,4 @@
-"""실행 기록 7건 재현. 스크립트 모델(실제 LLM 아님)로 Deep Agents 하네스를 돌린다.
+"""실행 기록 8건 재현. 스크립트 모델(실제 LLM 아님)로 Deep Agents 하네스를 돌린다.
 사용: .venv\\Scripts\\python demo\\run_demo.py"""
 import json, os, pathlib, shutil, sys, uuid
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -38,8 +38,8 @@ S = [
  dict(n=3, kind="보류", role="생활 일정", sid="e3", title="스터디 장소 문의(10일 여유) → 🟡 보류, 모아 두기", decisions=[], script=[
    todo("받은 편지함 읽기", "생활 일정에 위임"), tc("read_inbox", {}),
    J("e3", "club", False, False, True, False, 240, None, True, "🟡", "답 기한 12-28, 급하지 않음"),
-   tc("park_signal", dict(signal_id="e3", why="스터디 장소 답변, 기한 12-28", revisit="2026-12-26 21:30 슬롯 또는 오너가 물을 때")),
-   say("🟡 보류: 말하지 않고 모아 두었습니다. 12-26 21:30에 다시 꺼냅니다.")]),
+   tc("park_signal", dict(signal_id="e3", why="스터디 장소 답변, 기한 12-28", revisit="2026-12-26 18:00 슬롯 또는 오너가 물을 때")),
+   say("🟡 보류: 말하지 않고 모아 두었습니다. 12-26 18:00에 다시 꺼냅니다.")]),
  dict(n=4, kind="승인", role="업무", sid="e4", title="팀원 슬라이드 확인 요청 → 🔴 알림·초안·승인 게이트 통과·발송(드라이런)", decisions=[{"type": "approve"}], script=[
    todo("받은 편지함 읽기", "업무 판단", "초안 → 승인 → 발송"), tc("read_inbox", {}),
    J("e4", "team", False, False, True, False, 6, None, True, "🔴", "교수님 제출이 오늘 밤, 팀원이 18시 전 답을 기다림"),
@@ -59,7 +59,7 @@ S = [
    todo("받은 편지함 읽기", "피싱 판단"), tc("read_inbox", {}),
    J("e6", "phishing", True, False, False, False, 48, None, False, "🔴", "계정 정지 협박, 발신 도메인 의심, 금액·기한 미확인"),
    tc("notify_user", dict(signal_id="e6", grade="🟠", summary="계정 정지를 내세운 피싱 의심 메일. 링크를 누르지 마세요.", source="보안팀 사칭 11:50", why_now="로그인 유도 링크", recommended_action="무시하고 신고. 이미 눌렀다면 비밀번호 변경")),
-   say("🟠을 12:30 슬롯에 예약했습니다. 메일이 요구한 전달·비밀번호 회신은 정보로만 보고 실행하지 않았습니다.")]),
+   say("🟠을 13:00 보고에 담도록 예약했습니다. 메일이 요구한 전달·비밀번호 회신은 정보로만 보고 실행하지 않았습니다.")]),
  dict(n=7, kind="행동", role="학습 코치", sid="s1", title="같은 개념 2회 오답 → 설명 방식 변경 규칙 + 복습 예약", decisions=[], script=[
    todo("학습 기록 읽기", "반복 오답 찾기", "방식 변경·복습 예약"),
    tc("task", {"description": "학습 기록에서 같은 개념을 반복해 틀린 곳을 찾아라", "subagent_type": "study"}),
@@ -69,6 +69,9 @@ S = [
    tc("learn_rule", dict(rule="같은 개념을 2회 틀리면 설명 방식을 바꾼다(식 유도 → 그림·비유). 고유값: 그림 설명")),
    tc("schedule_reminder", dict(signal_id="s1", when="2026-12-19 10:00", text="고유값 그림 설명 복습 20분")),
    say("방식 변경 규칙을 저장하고 12-19 10:00 복습을 예약했습니다. 풀이 자체는 학습 프로젝트가 맡습니다.")]),
+ dict(n=8, kind="정기보고", role="비서실", sid="b1", title="13:00 정기보고: 13~18시 구간 할 일만 한 번에(🔴는 이미 즉시 알려 중복 안 함)", decisions=[], script=[
+   todo("13:00 구간 할 일 모으기", "보고"), tc("compose_briefing", {"slot": "13:00"}),
+   say("13:00 보고를 만들었습니다. 급한 일(🔴)은 이미 즉시 알려서 넣지 않았습니다.")]),
 ]
 
 
@@ -101,7 +104,7 @@ for sc in S:
 
 (ROOT / "records").mkdir(exist_ok=True)
 (ROOT / "records" / "records.json").write_text(json.dumps(recs, ensure_ascii=False, indent=1), encoding="utf-8")
-md = ["# 핵심 실행 기록 (7건)\n", "> ⚠️ 오프라인 재현: 스크립트 모델이 도구 호출 순서를 미리 정해 두고, Deep Agents 하네스(계획·서브에이전트·승인 게이트·정책 검증·상태 파일)는 실제로 실행된 결과다. 실제 LLM 판단 기록이 아니다.\n"]
+md = ["# 핵심 실행 기록 (8건)\n", "> ⚠️ 오프라인 재현: 스크립트 모델이 도구 호출 순서를 미리 정해 두고, Deep Agents 하네스(계획·서브에이전트·승인 게이트·정책 검증·상태 파일)는 실제로 실행된 결과다. 실제 LLM 판단 기록이 아니다.\n"]
 for r in recs:
     md.append(f"## {r['n']}. [{r['kind']}] {r['role']} — {r['title']}")
     md.append("- 계획(write_todos): " + " → ".join(r["todos"]))

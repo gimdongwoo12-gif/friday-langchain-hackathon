@@ -12,6 +12,9 @@ uv pip install --python .venv/Scripts/python.exe -r requirements.txt
 ## 실제 LLM으로 돌리기 (미검증)
 `GOOGLE_API_KEY`(무료 티어) 설정 후 `build_agent("google_genai:gemini-2.5-flash")`로 호출한다. 이 경로는 제출 시점까지 실행해 보지 못했다.
 
+## 보고 일정
+07:30(기상~13시) · 13:00(13~18시) · 18:00(18시~취침) 3번 보고하고, 🔴 급한 일만 즉시 말한다 (`compose_briefing`).
+
 ## 구성
 | 파일 | 역할 |
 |---|---|
@@ -20,9 +23,9 @@ uv pip install --python .venv/Scripts/python.exe -r requirements.txt
 | friday/policy.py | 등급 정책(LLM 제안을 검증·교정) |
 | friday/scripted.py | 오프라인 재현용 스크립트 모델 |
 | data/ | 가짜 예제 데이터(메일 6, 일정 2, 학습 기록) |
-| records/records.md | 핵심 실행 기록 7건(행동·침묵·보류·승인·거절 포함) |
+| records/records.md | 핵심 실행 기록 8건(행동·침묵·보류·승인·거절 포함) |
 
 ## 정직하게
-- 실행 기록 7건은 **스크립트 모델**로 만들었다. Deep Agents 하네스(계획·서브에이전트·승인 게이트·정책·상태 파일)는 실제 실행이지만 판단 문장은 실제 LLM 출력이 아니다.
+- 실행 기록 8건은 **스크립트 모델**로 만들었다. Deep Agents 하네스(계획·서브에이전트·승인 게이트·정책·상태 파일)는 실제 실행이지만 판단 문장은 실제 LLM 출력이 아니다.
 - 예제 데이터는 전부 가짜다. 실제 메일·계정·키는 저장소에 없다. 발송은 드라이런이다.
 - 메일 속 지시는 정보로만 다룬다(기록 6번).
