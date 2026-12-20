@@ -36,7 +36,7 @@ code,pre{background:var(--code);border-radius:6px;font:12.5px/1.5 ui-monospace,C
 <tr><td>⬜</td><td>3분 이내 영상</td><td>대본·장면표 완성(맨 아래). 녹화는 사용자 화면이 필요하며 가장 마지막에 진행</td></tr>
 <tr><td>✅</td><td>소스 저장소(고정 커밋 또는 zip)</td><td>로컬 git 커밋과 zip 생성. GitHub 공개 저장소에 업로드</td></tr>
 <tr><td>✅</td><td>README · 예제 데이터 · 실행 방법</td><td>README.md, data/ (가짜 데이터), 한 줄 실행 <code>demo/run_demo.py</code></td></tr>
-<tr><td>✅</td><td>핵심 실행 기록 5건 이상</td><td>8건(행동 2·침묵 2·보류 1·승인 1·거절 1·정기보고 1). 단 스크립트 모델 기록</td></tr>
+<tr><td>✅</td><td>핵심 실행 기록 5건 이상</td><td>8건(행동 2·침묵 2·보류 1·승인 1·거절 1·정기보고 1, 스크립트 모델 기록) + 실제 LLM 전체 실행 1회분(records_live)</td></tr>
 <tr><td>✅</td><td>Deep Agents 수행 단계·기존 자산 vs 신규·한계</td><td>9~10쪽</td></tr>
 </table></div>
 <div class="warn"><b>접수 마감 확인 필요:</b> 검색된 공고는 접수 기간 12/07~12/22(화)만 보이고, 제출 마감 시각은 확인하지 못했습니다. 공고문에서 확인이 필요합니다. 가입이 두 사이트에서 필요하다는 안내도 있었습니다.</div>
@@ -108,7 +108,7 @@ code,pre{background:var(--code);border-radius:6px;font:12.5px/1.5 ui-monospace,C
 <div><b>기존 자산 → 새로 구현</b><ul><li>기존: 알림 판단 기준(4질문·등급·답장 1~4), Gmail 읽기 전용 감시 스크립트(이 저장소에는 포함 안 함)</li><li>새로 구현: Deep Agents 이식, 4역할 서브에이전트, 정책 검증 코드, 승인 게이트, 규칙 학습, 가짜 예제 데이터, 재현 하네스, 실행 기록</li></ul></div></div></section>
 
 <section class="pg" id="p10"><div class="pn">10 / 10 · 한계와 다음 단계</div><h2>알려진 한계</h2>
-<ul><li><b>실제 LLM으로는 아직 실행하지 못했습니다.</b> 키가 없어 스크립트 모델로 재현했습니다. 실제 모델 경로(<code>google_genai</code> 무료 티어)는 코드 한 줄이지만 미검증입니다.</li><li>메일·일정은 예제 JSON이며 실제 Gmail·캘린더 연동은 이 저장소에 없습니다.</li><li>서브에이전트는 역할 분리와 도구 제한까지만 구현했고, 서브에이전트별 개별 평가는 없습니다.</li><li>등급 정책의 임계값(24h·72h·1만 원)은 한 사람의 기준입니다.</li><li>학습 코치는 기록을 읽는 수준이며 문제 풀이는 하지 않습니다.</li></ul>
+<ul><li><b>핵심 기록 8건은 스크립트 모델 재현이고, 실제 LLM(gemini-3.5-flash-lite 무료 티어) 실행은 <code>records_live/</code>에 따로 있습니다.</b> 첫 실행의 분류 오류·알림 누락을 정책·도구·프롬프트 보정으로 고친 뒤 같은 데이터에서 3회 연속 같은 결과를 얻었습니다(경계 사례 e5는 스크립트 🔴, 실제 모델 🟠). 다른 데이터·모델로의 일반화는 검증하지 않았습니다. 요약은 <code>records_live/실제LLM_결과요약.md</code>.</li><li>메일·일정은 예제 JSON이며 실제 Gmail·캘린더 연동은 이 저장소에 없습니다.</li><li>서브에이전트는 역할 분리와 도구 제한까지만 구현했고, 서브에이전트별 개별 평가는 없습니다.</li><li>등급 정책의 임계값(24h·72h·1만 원)은 한 사람의 기준입니다.</li><li>학습 코치는 기록을 읽는 수준이며 문제 풀이는 하지 않습니다.</li></ul>
 <h2 style="margin-top:14px">다음 단계</h2><ul><li>무료 Gemini 키로 실제 판단 기록 5건 이상 확보 후 교체</li><li>Gmail 읽기 전용 감시 연결(실제 메일은 저장소 밖)</li><li>LangSmith 무료 트레이스로 단계별 로그 첨부</li></ul></section>
 
 <section class="pg" id="video"><div class="pn">3분 영상 대본</div><h2>장면표</h2>

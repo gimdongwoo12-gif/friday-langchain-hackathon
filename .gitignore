@@ -3,3 +3,4 @@ state/
 install.log
 __pycache__/
 *.zip
+state_live/

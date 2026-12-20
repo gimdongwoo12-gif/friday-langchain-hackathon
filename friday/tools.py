@@ -36,8 +36,9 @@ def record_judgment(signal_id: str, category: str, q_money_loss: bool, q_money_g
                     q_others_wait: bool, q_blocks_owner: bool, deadline_hours: float | None,
                     amount_won: int | None, confirmed: bool, proposed_grade: str, reason: str) -> str:
     """[판단] 표 한 줄을 기록하고 정책이 검증한 최종 등급을 돌려준다.
-    category: ad|scholarship|aid|housing|payment_fail|phishing|nextcircle|schedule|team|club|other.
-    네 질문(q_*)과 마감까지 남은 시간으로 등급을 제안하되, 최종 등급은 정책이 정한다."""
+    category: ad(순수 광고·홍보만)|scholarship|aid|housing|payment_fail|phishing|nextcircle|schedule(면접·약속·일정 충돌)|team|club|study|other.
+    네 질문(q_*)과 마감까지 남은 시간으로 등급을 제안하되, 최종 등급은 정책이 정한다.
+    돌려주는 '다음 행동'을 반드시 따른다."""
     final, notes = policy.grade(any([q_money_loss, q_money_gain, q_others_wait, q_blocks_owner]),
                                 deadline_hours, amount_won, confirmed, category)
     corrected = final != proposed_grade
@@ -48,12 +49,20 @@ def record_judgment(signal_id: str, category: str, q_money_loss: bool, q_money_g
         msg += f" (제안 {proposed_grade} → 정책이 {final}로 교정: {'; '.join(notes) or '질문 해당 없음'})"
     elif notes:
         msg += f" (근거: {'; '.join(notes)})"
-    return msg
+    nxt = {"🔴": "notify_user(grade=🔴) 호출 필수(즉시 알림)", "🟠": "notify_user(grade=🟠) 호출 필수(보고 슬롯)",
+           "🟡": "알리지 말고 park_signal 로 보류", "⚪": "아무것도 하지 않는다(침묵)"}[final]
+    return msg + f" → 다음 행동: {nxt}"
 
 
 @tool
 def notify_user(signal_id: str, grade: str, summary: str, source: str, why_now: str, recommended_action: str) -> str:
     """오너에게 먼저 말을 건다. ⚪·🟡는 말하지 않고, 🟠는 07:30·13:00·18:00 보고 슬롯에, 🔴는 즉시. 근무·수업·새벽엔 🔴만."""
+    jp = STATE / "judgments.md"          # 모델이 등급을 바꿔 보내도 기록된 최종 등급을 따른다
+    if jp.exists():
+        for ln in reversed(jp.read_text(encoding="utf-8").splitlines()):
+            c = [x.strip() for x in ln.strip("|").split("|")]
+            if len(c) >= 4 and c[0] == signal_id:
+                grade = c[3]; break
     busy = any(e["busy"] and datetime.fromisoformat(e["start"]) <= now() <= datetime.fromisoformat(e["end"])
                for e in json.loads((DATA / "calendar.json").read_text(encoding="utf-8")))
     if grade in ("⚪", "🟡"):

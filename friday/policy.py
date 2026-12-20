@@ -10,14 +10,16 @@ WINDOWS = {"07:30": ("기상~13:00", time(0, 0), time(13, 0)), "13:00": ("13:00~
 
 def grade(any_q: bool, deadline_h, amount_won, confirmed: bool, category: str):
     notes = []
-    if category == "ad":
+    if category == "ad" and not any_q:
         return "⚪", ["광고는 ⚪"]
+    if category == "ad":      # 광고라는 분류와 네 질문이 어긋남 → 분류를 믿지 않고 질문으로 판단
+        notes.append("광고로 분류됐지만 질문에 해당 → 분류 무시하고 재판단")
     if not any_q:
         g = 0
     elif deadline_h is not None and deadline_h <= 24:
-        g = 3
+        g = 3; notes.append("질문 해당 + 마감 24시간 이내 → 🔴")
     elif deadline_h is not None and deadline_h <= 72:
-        g = 2
+        g = 2; notes.append("질문 해당 + 마감 1~3일 → 🟠")
     else:
         g = 1
         notes.append("여유 3일 초과 → 🟡")
